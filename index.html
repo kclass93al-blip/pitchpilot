@@ -9,17 +9,17 @@
 <link rel="canonical" href="https://pitchpilot-virid.vercel.app/">
 <meta name="robots" content="index, follow">
 <meta name="author" content="PitchPilot">
-<meta name="keywords" content="AI proposal generator, freelance proposal writer, Upwork proposal tool, UGC pitch generator, scope of work generator, freelance pricing help, proposal follow-up">
+<meta name="keywords" content="AI business solutions, AI customer support assistant, automated FAQ system, custom AI assistant for companies, internal knowledge assistant, organize business information, automate repetitive tasks">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PitchPilot">
-<meta property="og:title" content="PitchPilot — AI Proposal Generator for Freelancers &amp; Creators">
-<meta property="og:description" content="Create professional freelance proposals, UGC pitches, scopes of work, pricing guidance, and follow-ups with PitchPilot.">
+<meta property="og:title" content="PitchPilot — AI Business Solutions for Companies">
+<meta property="og:description" content="PitchPilot builds custom AI assistants for companies: customer support, automated FAQ systems, internal knowledge assistants, and help organizing business information and repetitive tasks.">
 <meta property="og:url" content="https://pitchpilot-virid.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="PitchPilot — AI Proposal Generator for Freelancers &amp; Creators">
-<meta name="twitter:description" content="Create professional freelance proposals, UGC pitches, scopes of work, pricing guidance, and follow-ups with PitchPilot.">
+<meta name="twitter:title" content="PitchPilot — AI Business Solutions for Companies">
+<meta name="twitter:description" content="PitchPilot builds custom AI assistants for companies: customer support, automated FAQ systems, internal knowledge assistants, and help organizing business information and repetitive tasks.">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PitchPilot","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://pitchpilot-virid.vercel.app/","description":"AI proposal generator for freelancers and creators: professional proposals, UGC pitches, scopes of work, pricing guidance, and follow-ups.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+{"@context":"https://schema.org","@type":"Organization","name":"PitchPilot","url":"https://pitchpilot-virid.vercel.app/","description":"PitchPilot builds custom AI assistants for companies: customer support, automated FAQ systems, internal knowledge assistants, and help organizing business information and repetitive tasks."}
 </script>
 <style>
 /* ============ PITCHPILOT DESIGN SYSTEM ============ */
@@ -900,7 +900,7 @@ S("/signin",{title:"Sign In",render(){
     catch(err){er.textContent=err.message;er.classList.remove("hide");}};
 }});
 S("/signup",{title:"Sign Up",render(){
-  authShell("Create your account","Start turning opportunities into proposals today.",
+  authShell("Create your account","Try the PitchPilot Proposal Assistant, our live demo.",
   '<form id="f"><div class="frow"><div class="field"><label class="lab">First name</label><input class="in" id="first" placeholder="Alex" required></div>'+
   '<div class="field"><label class="lab">Last name</label><input class="in" id="last" placeholder="Rivera" required></div></div>'+
   '<div class="field"><label class="lab">Email</label><input class="in" id="email" type="email" placeholder="you@example.com" required></div>'+
@@ -1589,7 +1589,7 @@ S("/contact",{title:"Request a Quote",render(){
 }});
 
 /* ---------- HELP ---------- */
-const FAQS=[["What is PitchPilot?","PitchPilot is a proposal assistant for freelancers, UGC creators, virtual assistants, designers, marketers, writers, and developers. Paste a job description and it builds your proposal, scope of work, pricing guidance, client questions, and follow-up message."],["How does proposal generation work?","You enter the job details and choose a style. PitchPilot analyzes the posting, matches it against your profile — your skills, experience, and rates — and composes a structured proposal. It only uses information you supplied; it never invents experience or clients."],["Can I edit generated proposals?","Yes. Every proposal opens in a document editor where you can edit freely, regenerate, shorten, or shift the tone before copying or exporting a PDF."],["Does PitchPilot guarantee jobs?","No. PitchPilot does not guarantee employment, clients, income, interviews, or project awards. It helps you apply professionally; winning work still depends on fit, pricing, and the client."],["How does pricing guidance work?","You enter the service, hours, complexity, deadline, and your rate. PitchPilot returns an estimated range with a sample milestone structure. Prices are estimates for guidance only — you always set the final price."],["Can I cancel Pro?","Yes, anytime from Settings → Billing. You keep Pro until the end of the billing period."],["How are my proposals stored?","In this build, your account and proposals are stored locally in your browser. A hosted version with cloud accounts is on the roadmap."]];
+const FAQS=[["What is PitchPilot?","PitchPilot is an AI business solutions company. We build custom AI assistants for companies: customer support, automated FAQ systems, internal knowledge, and help organizing business information and repetitive tasks. The Proposal Assistant in this workspace is our live demo, a working assistant we built and run ourselves."],["How does proposal generation work?","You enter the job details and choose a style. PitchPilot analyzes the posting, matches it against your profile — your skills, experience, and rates — and composes a structured proposal. It only uses information you supplied; it never invents experience or clients."],["Can I edit generated proposals?","Yes. Every proposal opens in a document editor where you can edit freely, regenerate, shorten, or shift the tone before copying or exporting a PDF."],["Does PitchPilot guarantee jobs or income?","No. PitchPilot does not guarantee employment, clients, income, interviews, or project awards. The demo helps you apply professionally, and our custom builds take repetitive work off your team. Results still depend on your business."],["How does pricing guidance work?","You enter the service, hours, complexity, deadline, and your rate. PitchPilot returns an estimated range with a sample milestone structure. Prices are estimates for guidance only — you always set the final price."],["Can I cancel Pro?","Yes, anytime from Settings → Billing. You keep Pro until the end of the billing period."],["How are my proposals stored?","In this build, your account and proposals are stored locally in your browser. A hosted version with cloud accounts is on the roadmap."]];
 S("/app/help",{auth:true,title:"Help",render(){
   let inner='<div class="phead"><h2>Help</h2><p>Guides, answers, and support.</p></div>';
   inner+='<div class="card mb2"><h3 class="mb1">Getting started</h3><div class="steps" style="grid-template-columns:repeat(2,1fr)">'+[["Complete your profile","Add your skills, rates, and tone so proposals sound like you."],["Paste an opportunity","New Proposal → drop in any job description."],["Generate your package","Proposal, scope, pricing, questions, and follow-up."],["Review and send","Edit in the document editor, then copy or export a PDF."]].map((s,i)=>'<div class="stp"><div class="stp-n">'+(i+1)+'</div><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div>').join("")+'</div></div>';
