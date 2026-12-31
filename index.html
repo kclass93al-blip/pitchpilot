@@ -362,6 +362,35 @@ select.sel{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
   .print-doc{display:block!important}
 }
 .print-doc{display:none}
+
+/* ============ LIVE DEMO ASSISTANT ============ */
+.ppchat-btn{position:fixed;right:20px;bottom:20px;z-index:90;display:flex;align-items:center;gap:9px;background:linear-gradient(135deg,#4f46e5,#2563eb);color:#fff;border:none;border-radius:999px;padding:13px 20px 13px 16px;font-family:var(--font);font-size:14.5px;font-weight:700;cursor:pointer;box-shadow:0 10px 30px rgba(79,70,229,.40);transition:transform .15s}
+.ppchat-btn:hover{transform:translateY(-2px)}
+.ppchat-btn svg{flex-shrink:0}
+.ppchat-panel{position:fixed;right:20px;bottom:20px;z-index:91;width:380px;max-width:calc(100vw - 24px);height:560px;max-height:calc(100dvh - 40px);background:var(--card);border:1px solid var(--line2);border-radius:20px;box-shadow:0 24px 60px rgba(16,24,40,.22);display:none;flex-direction:column;overflow:hidden}
+.ppchat-panel.open{display:flex}
+.ppchat-head{background:linear-gradient(120deg,#4f46e5,#06b6d4);color:#fff;padding:16px 18px;display:flex;align-items:center;gap:12px}
+.ppchat-head .plogo{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ppchat-head b{font-size:16px;display:block;line-height:1.2}
+.ppchat-head small{font-size:12px;opacity:.88}
+.ppchat-x{margin-left:auto;background:rgba(255,255,255,.18);border:none;color:#fff;width:30px;height:30px;border-radius:9px;font-size:16px;cursor:pointer;flex-shrink:0}
+.ppchat-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--b0)}
+.ppchat-m{max-width:86%;padding:11px 14px;border-radius:16px;font-size:14.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.ppchat-m.bot{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:5px;align-self:flex-start;color:var(--txt)}
+.ppchat-m.me{background:linear-gradient(135deg,#4f46e5,#2563eb);color:#fff;border-bottom-right-radius:5px;align-self:flex-end}
+.ppchat-m a{color:var(--gold);font-weight:700}
+.ppchat-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px;background:var(--b0)}
+.ppchat-chip{background:var(--card);border:1px solid var(--line2);color:var(--gold);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:650;cursor:pointer;font-family:var(--font)}
+.ppchat-chip:hover{border-color:var(--gold);background:var(--gold-dim)}
+.ppchat-form{display:flex;gap:9px;padding:12px;border-top:1px solid var(--line);background:var(--card)}
+.ppchat-in{flex:1;border:1px solid var(--line2);border-radius:12px;padding:11px 13px;font-family:var(--font);font-size:14.5px;outline:none;color:var(--txt);background:var(--b0)}
+.ppchat-in:focus{border-color:var(--gold)}
+.ppchat-send{background:linear-gradient(135deg,#4f46e5,#2563eb);color:#fff;border:none;border-radius:12px;padding:0 18px;font-family:var(--font);font-weight:700;font-size:14.5px;cursor:pointer}
+.ppchat-typing{display:flex;gap:5px;align-items:center;padding:14px}
+.ppchat-typing i{width:7px;height:7px;border-radius:50%;background:var(--mut2);animation:ppblink 1s infinite}
+.ppchat-typing i:nth-child(2){animation-delay:.18s}.ppchat-typing i:nth-child(3){animation-delay:.36s}
+@keyframes ppblink{0%,100%{opacity:.25}50%{opacity:1}}
+@media(max-width:640px){.ppchat-panel{right:12px;bottom:12px;height:calc(100dvh - 24px)}.ppchat-btn{right:14px;bottom:14px}}
 </style>
 </head>
 <body>
@@ -603,7 +632,7 @@ function route(){
     if(!booted){ /* direct load on an anchor: render the landing first, then jump to the section */
       const m=matchRoute("/");document.title=(m.def.title?m.def.title+" — ":"")+"PitchPilot";
       try{m.def.render(m.params,()=>{},m.def);}catch(e){}
-      booted=true;
+      booted=true;ppChatSync("/");
       const el=document.getElementById(h.slice(1));if(el)el.scrollIntoView();
     }
     return;
@@ -620,6 +649,7 @@ function route(){
     $("#app").innerHTML='<div class="page"><div class="alert a-err">Something went wrong loading this page. Please try again.</div><a class="btn btn-g" href="#/app">Back to Dashboard</a></div>';
   }
   window.scrollTo(0,0);
+  ppChatSync(raw);
 }
 window.addEventListener("hashchange",route);
 /* ================= C. GENERATION ENGINE =================
@@ -831,6 +861,98 @@ function generateFollowUp(inp){
     {label:"Professional",text:"Hello "+c+", "+base+" I remain interested and available, and I'm happy to answer any questions about my approach or adjust the scope to fit your needs. Looking forward to hearing from you."}
   ];
 }
+
+/* ================= LIVE DEMO ASSISTANT =================
+   A working PitchPilot assistant: organized business information
+   answering customer questions, the same kind of build we make
+   for companies. Structured answers from our own knowledge base. */
+const PP_KB=[
+ {k:["hello","hi","hey","hola","good morning","good afternoon"],a:"Hi, welcome to PitchPilot. I am a live demo of the kind of assistant we build for companies. Ask me what we build, what it costs, or how getting started works."},
+ {k:["what do you build","what do you do","services","offer","what can you build","build for my company","help with"],a:"We build custom AI assistants for companies:\n\n• AI customer-support assistants\n• Automated FAQ systems\n• Internal knowledge assistants for your staff\n• Customized AI assistants shaped around your services\n• Organized business information your team can actually use\n• Repetitive tasks taken off your plate\n\nWant the details on any of those, or how pricing works?"},
+ {k:["customer support","support assistant","answer customers","customer questions","chatbot"],a:"A customer-support assistant is trained on your business: your services, prices, policies, and the questions customers ask every day. It answers day and night in your voice, and hands off to a person when a question needs one. I am a small example of exactly that, answering from PitchPilot's own information right now."},
+ {k:["faq","frequently asked","same questions","automated faq"],a:"An automated FAQ system answers your most-asked questions instantly and the same way every time, so your team stops typing the same replies. We build it from your real questions, not a generic template. Try me: ask about pricing or how to start, that is the system working."},
+ {k:["internal knowledge","staff","employees","team answers","new hires","training"],a:"An internal knowledge assistant lets your staff get answers from your own documents in seconds: policies, price lists, procedures, opening checklists. No more interrupting each other or digging through folders. We organize your information first, then the assistant answers from it."},
+ {k:["organize","organised","documents","scattered","information","files","paperwork"],a:"Organizing your business information is step one of every build. We gather your scattered documents, policies, prices, and know-how into one clean place. That organized base is what your assistant answers from, and your team can use it too."},
+ {k:["repetitive","repeat","tasks","automate","automation","follow-ups","follow ups","busywork"],a:"Repetitive tasks are the follow-ups, summaries, intake questions, and routine messages your team does over and over. We find that repeat work with you and build an assistant to handle it, so your people spend time on the work that needs a person."},
+ {k:["custom","customized","customised","tailored","my business","for my company"],a:"Every assistant is customized: built for your company, your services, and your customers. Not a generic chatbot with your logo stuck on it. It answers from your information, in your voice, and we test it against your actual questions before it goes live."},
+ {k:["price","cost","how much","pricing","quote","charge","expensive","budget","pay"],a:"Custom builds are quoted per project, because a small FAQ system and a full support assistant are different amounts of work. Tell us what you need through the quote form and you get a straight price before anything starts. No surprises after.\n\nThe live demo on this site, our Proposal Assistant, is free to try."},
+ {k:["start","begin","get started","process","how does it work","how it works","next step","sign up"],a:"Getting started is simple:\n\n1. Tell us where time gets eaten: the questions and tasks your team repeats daily.\n2. We organize your information: FAQs, policies, prices, documents.\n3. We build your assistant and test it against your real questions.\n4. Your team uses it, and we tune it as real questions come in.\n\nThe first step is the quote form. It takes a minute."},
+ {k:["how long","timeline","when","ready","delivery","fast"],a:"Timeline depends on the size of the build. A focused FAQ system is quicker than a full support assistant with lots of documents behind it. Your quote includes the timeline up front, before you commit to anything."},
+ {k:["demo","try","example","see it","test","proposal assistant"],a:"You are using one demo right now: me. The other is the PitchPilot Proposal Assistant on this site, a working AI assistant we built and run ourselves. Create a free account and try it. Your build would be shaped around your business the same way."},
+ {k:["technical","tech skills","coding","code","computer skills","hard to use"],a:"You do not need to be technical. You tell us how your business works and where time gets wasted. We handle the building, testing, and setup, and explain everything in plain words."},
+ {k:["guarantee","results","more sales","income","clients","will it work"],a:"No honest builder can guarantee sales or income, and we will not pretend otherwise. What we build answers faster, stays consistent, and takes repetitive work off your team. What that earns you depends on your business."},
+ {k:["small business","who is it for","my shop","restaurant","salon","store","clinic","office"],a:"If your team answers the same questions every day, this is for you: shops, salons, restaurants, clinics, offices, service companies. Small teams feel repetitive work the most, so they usually feel the relief first."},
+ {k:["spanish","espanol","español","language","bilingual","idioma"],a:"Yes, we work in English and Spanish. Your assistant can be built to answer your customers in the language they write in. Sí, también en español."},
+ {k:["where","location","located","remote","new york","visit"],a:"PitchPilot is based in New York and works with companies remotely. Everything, from organizing your information to testing your assistant, happens online with you."},
+ {k:["human","real person","are you ai","are you a robot","bot","talk to someone","contact","call","email"],a:"I am an automated assistant, built by PitchPilot, the same kind we build for companies. A real person reads every quote request though. Use the Request a Quote button and tell us about your business, and a person gets back to you."},
+ {k:["pro plan","subscription","9.99","19.99","upgrade","free plan"],a:"The Proposal Assistant demo starts free with 3 proposals a month. Pro is $9.99 a month for unlimited proposals and the full toolset, Pro+ is $19.99. Custom AI solutions for your company are quoted per project instead."},
+ {k:["thank","thanks","great","awesome","cool","nice"],a:"Glad it helps. If you want one of these built around your business, the quote form is the fastest way to start. Anything else you want to ask me?"}
+];
+function ppAnswer(q){
+  const t=" "+q.toLowerCase().replace(/[^a-z0-9áéíóúñ ]+/g," ")+" ";
+  let best=null,bestScore=0;
+  for(const e of PP_KB){
+    let score=0;
+    for(const k of e.k){
+      if(t.includes(" "+k+" ")||t.includes(" "+k))score+=k.includes(" ")?3:2;
+      else if(k.length>4&&t.includes(k))score+=1;
+    }
+    if(score>bestScore){bestScore=score;best=e;}
+  }
+  if(best&&bestScore>=2)return best.a;
+  return "That one is outside what I have been taught so far, and I would rather say so than make something up. I can answer about what we build, pricing, how getting started works, and the live demo. For anything else, send it through the quote form and a real person will answer.";
+}
+let ppChatBuilt=false;
+function ppChatInit(){
+  if(ppChatBuilt)return;ppChatBuilt=true;
+  const wrap=document.createElement("div");wrap.id="ppchat";
+  wrap.innerHTML=
+  '<button class="ppchat-btn" id="ppchat-open" aria-label="Chat with the PitchPilot demo assistant">'+
+  '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>'+
+  'Ask the demo assistant</button>'+
+  '<div class="ppchat-panel" id="ppchat-panel" role="dialog" aria-label="PitchPilot demo assistant chat">'+
+  '<div class="ppchat-head"><div class="plogo"><svg viewBox="0 0 48 48" width="34" height="34"><path d="M18 36V12h8a8 8 0 0 1 0 16h-8" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="20" r="3.4" fill="#fff"/></svg></div>'+
+  '<div><b>PitchPilot Assistant</b><small>Live demo · answers from our business information</small></div>'+
+  '<button class="ppchat-x" id="ppchat-close" aria-label="Close chat">✕</button></div>'+
+  '<div class="ppchat-msgs" id="ppchat-msgs"></div>'+
+  '<div class="ppchat-chips" id="ppchat-chips"></div>'+
+  '<form class="ppchat-form" id="ppchat-form"><input class="ppchat-in" id="ppchat-in" placeholder="Ask about services, pricing, getting started…" autocomplete="off"><button class="ppchat-send" type="submit">Send</button></form>'+
+  '</div>';
+  document.body.appendChild(wrap);
+  const panel=wrap.querySelector("#ppchat-panel"),msgs=wrap.querySelector("#ppchat-msgs"),
+        chips=wrap.querySelector("#ppchat-chips"),input=wrap.querySelector("#ppchat-in");
+  function addMsg(text,who){
+    const d=document.createElement("div");d.className="ppchat-m "+who;d.textContent=text;
+    msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;
+  }
+  function ask(q){
+    addMsg(q,"me");chips.style.display="none";
+    const t=document.createElement("div");t.className="ppchat-m bot ppchat-typing";
+    t.innerHTML="<i></i><i></i><i></i>";msgs.appendChild(t);msgs.scrollTop=msgs.scrollHeight;
+    setTimeout(()=>{t.remove();addMsg(ppAnswer(q),"bot");},650);
+  }
+  ["What do you build?","How much does it cost?","How does getting started work?","Can I try a demo?"].forEach(c=>{
+    const b=document.createElement("button");b.className="ppchat-chip";b.type="button";b.textContent=c;
+    b.onclick=()=>ask(c);chips.appendChild(b);
+  });
+  wrap.querySelector("#ppchat-open").onclick=()=>{
+    panel.classList.add("open");wrap.querySelector("#ppchat-open").style.display="none";
+    if(!msgs.children.length)addMsg("Hi, welcome to PitchPilot. I am a live demo of the kind of assistant we build for companies. Ask me anything about our services, pricing, or how getting started works.","bot");
+    input.focus();
+  };
+  wrap.querySelector("#ppchat-close").onclick=()=>{
+    panel.classList.remove("open");wrap.querySelector("#ppchat-open").style.display="flex";
+  };
+  wrap.querySelector("#ppchat-form").onsubmit=e=>{
+    e.preventDefault();const q=input.value.trim();if(!q)return;input.value="";ask(q);
+  };
+}
+function ppChatSync(raw){
+  ppChatInit();
+  const el=document.getElementById("ppchat");if(!el)return;
+  el.style.display=(raw==="/"||raw==="/contact")?"":"none";
+}
+
 /* ================= D. SCREENS ================= */
 const FEATS=[
   ["✎","AI Proposal Writer","Generate customized proposals from job descriptions."],
