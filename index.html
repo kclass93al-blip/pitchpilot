@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PitchPilot — AI Proposal Generator for Freelancers &amp; Creators</title>
-<meta name="description" content="Create professional freelance proposals, UGC pitches, scopes of work, pricing guidance, and follow-ups with PitchPilot.">
+<title>PitchPilot — AI Business Solutions for Companies</title>
+<meta name="description" content="PitchPilot builds custom AI assistants for companies: customer support, automated FAQ systems, internal knowledge assistants, and help organizing business information and repetitive tasks.">
 <meta name="theme-color" content="#0b0c10">
 <link rel="canonical" href="https://pitchpilot-virid.vercel.app/">
 <meta name="robots" content="index, follow">
@@ -530,7 +530,7 @@ function shell(inner,active){
   const unread=d.notifications.filter(n=>!n.read).length;
   $("#app").innerHTML=
   '<div class="shell"><aside class="side">'+
-    '<div class="brand"><div class="logo">P</div><div><b>PitchPilot</b><small>APPLY SMARTER</small></div></div>'+
+    '<div class="brand"><div class="logo">P</div><div><b>PitchPilot</b><small>AI BUSINESS SOLUTIONS</small></div></div>'+
     links+
     '<div class="side-foot"><div class="plan-pill"><span>'+esc(ui.label)+' plan</span><a href="#/app/billing" class="abtn btn btn-p btn-sm">Upgrade</a></div>'+
     '<div class="tiny mut">'+(ui.unlimited?"Unlimited proposals":esc(ui.used+" of "+ui.limit+" proposals used"))+'</div>'+
@@ -830,60 +830,64 @@ const FEATS=[
   ["◈","UGC Pitch Builder","Create pitches specifically for UGC opportunities."],
   ["▦","Proposal History","Save and organize previous proposals."]
 ];
-S("/",{title:"AI Proposal Generator for Freelancers & Creators",render(){
+S("/",{title:"AI Business Solutions for Companies",render(){
   const logged=!!Auth.user;
   const bn=String((store.get("admin_settings",{}).banner||"")).trim();
   $("#app").innerHTML=
   (bn?'<div style="background:rgba(231,185,62,.12);border-bottom:1px solid rgba(231,185,62,.35);color:#f3dfa0;text-align:center;padding:10px 18px;font-size:14px">'+esc(bn)+'</div>':"")+
-  '<nav class="lnav"><div class="lnav-in"><div class="brand" style="padding:0"><div class="logo">P</div><div><b>PitchPilot</b><small>APPLY SMARTER</small></div></div>'+
-  '<div class="lnav-links"><a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div><div class="top-sp"></div>'+
-  (logged?'<a href="#/app" class="abtn btn btn-p btn-sm">Go to Dashboard</a>':'<a href="#/signin" class="abtn btn btn-g btn-sm">Sign In</a><a href="#/signup" class="abtn btn btn-p btn-sm">Get Started</a>')+'</div></nav>'+
+  '<nav class="lnav"><div class="lnav-in"><div class="brand" style="padding:0"><div class="logo">P</div><div><b>PitchPilot</b><small>AI BUSINESS SOLUTIONS</small></div></div>'+
+  '<div class="lnav-links"><a href="#services">Services</a><a href="#demo">Live Demo</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div><div class="top-sp"></div>'+
+  (logged?'<a href="#/app" class="abtn btn btn-p btn-sm">Go to Dashboard</a>':'<a href="#/signin" class="abtn btn btn-g btn-sm">Sign In</a><a href="#/contact" class="abtn btn btn-p btn-sm">Request a Quote</a>')+'</div></nav>'+
   '<header class="hero"><div class="hero-in"><div class="hero-c">'+
-    '<span class="kicker">PitchPilot</span>'+
-    '<h1>Turn job opportunities into <span class="g">ready-to-send</span> proposals.</h1>'+
-    '<p class="lead">Paste a job description and let PitchPilot create your proposal, scope of work, client questions, pricing guidance, and follow-up message.</p>'+
-    '<div class="cta-row"><a href="#/signup" class="abtn btn btn-p">Create My First Proposal</a><a href="#how" class="abtn btn btn-g">See How It Works</a></div>'+
-    '<div class="hero-note">Free to start · 3 proposals per month · No credit card required</div>'+
+    '<span class="kicker">PitchPilot AI Business Solutions</span>'+
+    '<h1>AI assistants that handle the <span class="g">repetitive work</span>.</h1>'+
+    '<p class="lead">We build custom AI assistants for companies. Customer support, FAQs, internal knowledge, and the everyday tasks that eat your team\'s time, organized and automated around your business.</p>'+
+    '<div class="cta-row"><a href="#/contact" class="abtn btn btn-p">Request a Quote</a><a href="#demo" class="abtn btn btn-g">See a Live Demo</a></div>'+
+    '<div class="hero-note">Built around your business · Your information, organized · A real person behind every build</div>'+
   '</div><div class="hv"><div class="hv-bar"><i></i><i></i><i></i></div><div class="hv-body">'+
-    '<div class="mock"><div class="mh">Job description</div><p>“Looking for a skilled video editor for weekly YouTube content. Must know Premiere Pro, turnaround 48 hours…”</p></div>'+
-    '<div class="mock"><div class="mh">Generated proposal</div><p>“Hi Sarah — I read your posting carefully. My approach: First, lock your intro/outro template…”</p></div>'+
-    '<div class="mock"><div class="mh">Suggested price range</div><div class="pr">$150 – $250</div><p class="tiny">Estimate for guidance only</p></div>'+
-    '<div class="mock"><div class="mh">Scope of work</div><p>✓ 1 edited video (up to 10 min) ✓ 2 revision rounds ✓ 48-hour turnaround</p></div>'+
-    '<div class="mock"><div class="mh">Follow-up message</div><p>“Hi Sarah, just floating this back to the top of your inbox…”</p></div>'+
+    '<div class="mock"><div class="mh">Customer question</div><p>“Do you deliver on Saturdays, and how much is it?”</p></div>'+
+    '<div class="mock"><div class="mh">Assistant answer</div><p>“Yes, Saturday delivery is available. It\'s $25 within the city, free on orders over $150. Want me to book you in?”</p></div>'+
+    '<div class="mock"><div class="mh">Automated FAQ system</div><div class="pr">24/7</div><p class="tiny">Answers even when you\'re closed</p></div>'+
+    '<div class="mock"><div class="mh">Internal knowledge</div><p>✓ Returns policy ✓ Price list ✓ Opening checklist, all searchable in seconds</p></div>'+
+    '<div class="mock"><div class="mh">Repetitive task handled</div><p>“Follow-up sent, appointment confirmed, summary filed. Done before coffee.”</p></div>'+
   '</div></div></div></header>'+
-  '<section class="sec" id="features"><div class="wrap"><div class="sec-h"><span class="kicker">Features</span><h2>Everything you need to apply professionally.</h2><p class="lead">One workspace for the entire application process — from first read to final follow-up.</p></div>'+
-  '<div class="fgrid">'+FEATS.map(f=>'<div class="feat"><div class="fic">'+f[0]+'</div><h3>'+f[1]+'</h3><p>'+f[2]+'</p></div>').join("")+'</div></div></section>'+
-  '<section class="sec" id="how" style="background:var(--b1)"><div class="wrap"><div class="sec-h"><span class="kicker">How it works</span><h2>From job post to sent proposal in minutes.</h2></div>'+
-  '<div class="steps">'+[["Paste the opportunity.","Drop in any job description from Upwork, Fiverr, LinkedIn, or a direct client."],["Tell PitchPilot about yourself.","Your profile, skills, rates, and tone power every proposal."],["Generate your application package.","Proposal, scope, pricing guidance, questions, and follow-up — all at once."],["Review, edit, copy, or export.","Polish it in the document editor, then copy or export a branded PDF."]].map((s,i)=>'<div class="stp"><div class="stp-n">'+(i+1)+'</div><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div>').join("")+'</div></div></section>'+
-  '<section class="sec" id="who"><div class="wrap"><div class="sec-h"><span class="kicker">Built for</span><h2>Three ways to win work.</h2><p class="lead">Whoever you pitch as, PitchPilot shapes the proposal to fit.</p></div>'+
+  '<section class="sec" id="services"><div class="wrap"><div class="sec-h"><span class="kicker">Services</span><h2>What we build for companies.</h2><p class="lead">Pick one problem or hand us the whole pile. Every assistant is built around your business, your information, and your customers.</p></div>'+
   '<div class="fgrid">'+
-  '<div class="feat" id="for-freelancers"><div class="fic">◉</div><h3>Freelancers</h3><p>Turn Upwork, Fiverr, and LinkedIn postings into polished proposals in minutes — with pricing guidance, client questions, and follow-ups built in.</p></div>'+
-  '<div class="feat" id="for-ugc"><div class="fic">◈</div><h3>UGC Creators</h3><p>Pitch brands with scripts, shot lists, and captions tailored to the product — plus scopes of work that spell out usage terms.</p></div>'+
-  '<div class="feat" id="for-agencies"><div class="fic">▤</div><h3>Agencies</h3><p>Answer RFPs and inbound leads fast with consistent, on-brand proposals your whole team can send.</p></div>'+
+  '<div class="feat"><div class="fic">✉</div><h3>AI Customer-Support Assistants</h3><p>An assistant trained on your business that answers customer questions day and night, in your voice, and hands off to a person when it should.</p></div>'+
+  '<div class="feat"><div class="fic">▦</div><h3>Business Information, Organized</h3><p>We gather your scattered documents, policies, and know-how into one place your team and your assistant can actually use.</p></div>'+
+  '<div class="feat"><div class="fic">?</div><h3>Automated FAQ Systems</h3><p>Your most-asked questions answered instantly and the same way every time, so your team stops typing the same replies.</p></div>'+
+  '<div class="feat"><div class="fic">◈</div><h3>Customized AI Assistants</h3><p>Built for your company, your services, and your customers. Not a generic chatbot with your logo stuck on it.</p></div>'+
+  '<div class="feat"><div class="fic">⟳</div><h3>Repetitive Tasks, Organized</h3><p>Follow-ups, summaries, intake questions, routine messages. We find the repeat work and take it off your plate.</p></div>'+
+  '<div class="feat"><div class="fic">▤</div><h3>Internal Knowledge Assistants</h3><p>Staff get answers from your own documents in seconds instead of interrupting each other or digging through folders.</p></div>'+
   '</div></div></section>'+
-  '<section class="sec" id="pricing"><div class="wrap"><div class="sec-h"><span class="kicker">Pricing</span><h2>Start free. Upgrade when you win.</h2><p class="lead">Every plan starts with real proposals you can send today.</p></div>'+
+  '<section class="sec" id="demo" style="background:var(--b1)"><div class="wrap"><div class="sec-h"><span class="kicker">Live demo</span><h2>Don\'t take our word for it. Use one we built.</h2><p class="lead">The PitchPilot Proposal Assistant is a working AI assistant we built and run ourselves. Create a free account and try it. Your build would be shaped around your business the same way.</p></div>'+
+  '<div class="fgrid">'+FEATS.map(f=>'<div class="feat"><div class="fic">'+f[0]+'</div><h3>'+f[1]+'</h3><p>'+f[2]+'</p></div>').join("")+'</div>'+
+  '<div class="cta-row" style="display:flex;gap:12px;justify-content:center;margin-top:34px;flex-wrap:wrap"><a href="#/signup" class="abtn btn btn-p">Try the Live Demo</a><a href="#/contact" class="abtn btn btn-g">Request a Quote</a></div></div></section>'+
+  '<section class="sec" id="how"><div class="wrap"><div class="sec-h"><span class="kicker">How it works</span><h2>From repetitive work to handled.</h2></div>'+
+  '<div class="steps">'+[["Tell us where time gets eaten.","The questions, messages, and tasks your team repeats every day. That\'s the starting list."],["We organize your information.","Your FAQs, policies, prices, and documents, gathered and cleaned up so the assistant answers from your real business."],["We build your assistant.","Custom built and tested against your actual questions before anyone sees it."],["Your team uses it.","It goes to work answering and organizing. We tune it as real questions come in."]].map((s,i)=>'<div class="stp"><div class="stp-n">'+(i+1)+'</div><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div>').join("")+'</div></div></section>'+
+  '<section class="sec" id="pricing" style="background:var(--b1)"><div class="wrap"><div class="sec-h"><span class="kicker">Pricing</span><h2>The live demo is free to try.</h2><p class="lead">The Proposal Assistant starts free. A custom AI solution for your company is quoted per project, after we understand the work.</p></div>'+
   '<div class="pgrid">'+
   '<div class="pcard"><div class="pname">Free</div><div class="prc">$0</div><div class="per">per month</div><ul class="tick"><li>3 proposals per month</li><li>Basic proposal generator</li><li>Basic scope of work</li></ul><a href="#/signup" class="abtn btn btn-g btn-block">Start Free</a></div>'+
   '<div class="pcard hot"><div class="pname">Pro</div><div class="prc">$9.99</div><div class="per">per month</div><ul class="tick"><li>Unlimited proposals</li><li>UGC Pitch Builder</li><li>Pricing Assistant</li><li>Scope of Work</li><li>Follow-Ups</li><li>Proposal history</li><li>PDF export</li></ul><a href="#/signup" class="abtn btn btn-p btn-block">Go Pro</a></div>'+
   '<div class="pcard"><div class="pname">Pro+</div><div class="prc">$19.99</div><div class="per">per month</div><ul class="tick"><li>Everything in Pro</li><li>Advanced proposal improvement</li><li>Advanced UGC tools</li><li>More customization</li><li>Priority AI processing</li></ul><a href="#/signup" class="abtn btn btn-g btn-block">Go Pro+</a></div>'+
-  '</div></div></section>'+
-  '<section class="sec" id="faq" style="background:var(--b1)"><div class="wrap"><div class="sec-h"><span class="kicker">FAQ</span><h2>Questions, answered.</h2></div><div class="faq">'+
-  [["What is PitchPilot?","PitchPilot is a proposal assistant for freelancers, UGC creators, virtual assistants, designers, marketers, writers, and developers. Paste a job description and it builds your proposal, scope of work, pricing guidance, client questions, and follow-up message."],
-   ["How does proposal generation work?","You enter the job details and choose a style. PitchPilot analyzes the posting, matches it against your profile — your skills, experience, and rates — and composes a structured proposal. It only uses information you supplied; it never invents experience or clients."],
-   ["Can I edit generated proposals?","Yes. Every proposal opens in a document editor where you can edit freely, regenerate, shorten, or shift the tone before copying or exporting a PDF."],
-   ["Does PitchPilot guarantee jobs?","No. PitchPilot does not guarantee employment, clients, income, interviews, or project awards. It helps you apply professionally; winning work still depends on fit, pricing, and the client."],
-   ["How does pricing guidance work?","You enter the service, hours, complexity, deadline, and your rate. PitchPilot returns an estimated range with a sample milestone structure. Prices are estimates for guidance only — you always set the final price."],
-   ["Can I cancel Pro?","Yes, anytime from Settings → Billing. You keep Pro until the end of the billing period."],
-   ["How are my proposals stored?","In this build, your account and proposals are stored locally in your browser. A hosted version with cloud accounts is on the roadmap."]].map(f=>'<div class="fq"><div class="fq-q">'+f[0]+'<span>+</span></div><div class="fq-a">'+f[1]+'</div></div>').join("")+'</div></section>'+
-  '<footer class="foot"><div class="wrap"><div class="fcols"><div><div class="brand" style="padding:0 0 12px"><div class="logo">P</div><div><b>PitchPilot</b><small>APPLY SMARTER</small></div></div><p class="sm mut">Apply smarter. Pitch faster. Get ready to work.</p></div>'+
-  '<div><h4>Product</h4><a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a></div>'+
-  '<div><h4>Get started</h4><a href="#/signup">Create account</a><a href="#/signin">Sign in</a><a href="#faq">FAQ</a><a href="#/contact">Contact us</a></div>'+
-  '<div><h4>Built for</h4><a href="#for-freelancers">Freelancers</a><a href="#for-ugc">UGC creators</a><a href="#for-agencies">Agencies</a></div></div>'+
-  '<div class="fbot"><span>© 2026 PitchPilot. All rights reserved.</span><span>PitchPilot does not guarantee jobs, clients, or income.</span></div></div></footer>';
+  '</div><div style="text-align:center;margin-top:30px"><p class="lead" style="margin-bottom:14px">Need an AI assistant built for your company?</p><a href="#/contact" class="abtn btn btn-p">Request a Quote</a></div></div></section>'+
+  '<section class="sec" id="faq"><div class="wrap"><div class="sec-h"><span class="kicker">FAQ</span><h2>Questions, answered.</h2></div><div class="faq">'+
+  [["What does PitchPilot do?","PitchPilot is an AI business solutions company. We build custom AI assistants for companies: customer support, automated FAQ systems, internal knowledge assistants, and help organizing business information and repetitive tasks."],
+   ["What can you build for my company?","AI customer-support assistants, automated FAQ systems, customized AI assistants shaped around your services, internal knowledge assistants for your staff, and systems that organize your business information and repetitive tasks."],
+   ["Do I need to be technical?","No. You tell us how your business works and where time gets wasted. We handle the building, testing, and setup, and we explain everything in plain words."],
+   ["What do you need from us to start?","Your most-asked customer questions, your policies and prices, and the documents your team digs through. If it\'s scattered, that\'s fine. Organizing it is part of the job."],
+   ["How much does a custom assistant cost?","Custom builds are quoted per project, because a small FAQ system and a full support assistant are different amounts of work. Tell us what you need through the quote form and we\'ll give you a straight price before anything starts."],
+   ["Can I see an example first?","Yes. The PitchPilot Proposal Assistant on this site is a working AI assistant we built. Create a free account and use it. Your build would be shaped around your business the same way."],
+   ["Does PitchPilot guarantee more sales or income?","No. No honest builder can promise that. What we build answers faster, stays consistent, and takes repetitive work off your team. What that earns you depends on your business."]].map(f=>'<div class="fq"><div class="fq-q">'+f[0]+'<span>+</span></div><div class="fq-a">'+f[1]+'</div></div>').join("")+'</div></section>'+
+  '<footer class="foot"><div class="wrap"><div class="fcols"><div><div class="brand" style="padding:0 0 12px"><div class="logo">P</div><div><b>PitchPilot</b><small>AI BUSINESS SOLUTIONS</small></div></div><p class="sm mut">AI assistants built around your business.</p></div>'+
+  '<div><h4>Services</h4><a href="#services">Customer support assistants</a><a href="#services">Automated FAQ systems</a><a href="#services">Internal knowledge</a><a href="#services">Custom AI assistants</a></div>'+
+  '<div><h4>Live demo</h4><a href="#/signup">Try the demo</a><a href="#pricing">Pricing</a><a href="#/signin">Sign in</a></div>'+
+  '<div><h4>Company</h4><a href="#/contact">Request a quote</a><a href="#/contact">Contact us</a><a href="#faq">FAQ</a></div></div>'+
+  '<div class="fbot"><span>© 2026 PitchPilot. All rights reserved.</span><span>PitchPilot does not guarantee income or results.</span></div></div></footer>';
 }});
 
 function authShell(title,sub,inner){
-  $("#app").innerHTML='<div class="auth-wrap"><div class="auth-card"><div class="brand"><div class="logo">P</div><div><b>PitchPilot</b><small>APPLY SMARTER</small></div></div><h2>'+title+'</h2><p class="sub">'+sub+'</p>'+inner+'</div></div>';
+  $("#app").innerHTML='<div class="auth-wrap"><div class="auth-card"><div class="brand"><div class="logo">P</div><div><b>PitchPilot</b><small>AI BUSINESS SOLUTIONS</small></div></div><h2>'+title+'</h2><p class="sub">'+sub+'</p>'+inner+'</div></div>';
 }
 S("/signin",{title:"Sign In",render(){
   authShell("Welcome back","Sign in to your PitchPilot workspace.",
@@ -1542,42 +1546,42 @@ S("/cancel",{title:"Checkout cancelled",render(){
 
 /* ---------- CONTACT ---------- */
 function contactCardHTML(prefillName,prefillEmail){
-  return '<div class="card"><h3 class="mb1">Contact us</h3>'+
-  '<p class="sm mut mb2">Something broken? Tell us what happened below and we\'ll look into it.</p>'+
+  return '<div class="card"><h3 class="mb1">Request a quote or get support</h3>'+
+  '<p class="sm mut mb2">Tell us about your business and what you want handled, or report a problem with the app. We read every message.</p>'+
   '<div class="frow"><div class="field"><label class="lab">Name</label><input class="in" id="c_name" value="'+esc(prefillName||"")+'" autocomplete="name"></div>'+
   '<div class="field"><label class="lab">Email (optional — for a reply)</label><input class="in" id="c_email" type="email" value="'+esc(prefillEmail||"")+'" placeholder="you@example.com" autocomplete="email"></div></div>'+
-  '<div class="field"><label class="lab">What\'s wrong?</label><select class="sel" id="c_cat"><option>Something\'s broken</option><option>I can\'t log in or sign up</option><option>Question about a feature</option><option>Billing question</option><option>Something else</option></select></div>'+
-  '<div class="field"><label class="lab">Details *</label><textarea class="ta" id="c_msg" placeholder="What happened? What were you doing right before it broke?"></textarea></div>'+
+  '<div class="field"><label class="lab">What\'s this about?</label><select class="sel" id="c_cat"><option>Quote request — AI solution for my company</option><option>Something\'s broken</option><option>I can\'t log in or sign up</option><option>Question about a feature</option><option>Billing question</option><option>Something else</option></select></div>'+
+  '<div class="field"><label class="lab">Details *</label><textarea class="ta" id="c_msg" placeholder="What does your business do, and what repetitive work do you want handled? If something\'s broken instead, tell us what happened."></textarea></div>'+
   '<div id="c_done"></div>'+
-  '<button class="btn btn-p" id="csend">Prepare report</button></div>';
+  '<button class="btn btn-p" id="csend">Prepare message</button></div>';
 }
 function bindContactCard(){
   $("#csend").onclick=()=>{
     const cat=$("#c_cat").value,name=$("#c_name").value.trim(),email=$("#c_email").value.trim(),msg=$("#c_msg").value.trim();
-    if(!msg){toast("Describe the problem first.","err");return;}
-    const report="--- PitchPilot problem report ---\nCategory: "+cat+"\nName: "+(name||"(not given)")+"\nReply-to: "+(email||"(not given)")+"\nPage: "+location.href+"\nTime: "+new Date().toISOString()+"\n\n"+msg+"\n--- end ---";
+    if(!msg){toast("Add a few details first.","err");return;}
+    const report="--- PitchPilot message ---\nCategory: "+cat+"\nName: "+(name||"(not given)")+"\nReply-to: "+(email||"(not given)")+"\nPage: "+location.href+"\nTime: "+new Date().toISOString()+"\n\n"+msg+"\n--- end ---";
     try{const msgs=store.get("support_msgs",[]);msgs.unshift({id:uid(),name:name,email:email,cat:cat,msg:msg,ts:Date.now(),read:false});store.set("support_msgs",msgs);}catch(e){}
     trackEvent("support_message",{cat:cat});
     const done=$("#c_done");
     if(SUPPORT_EMAIL){
       const href="mailto:"+SUPPORT_EMAIL+"?subject="+encodeURIComponent("[PitchPilot] "+cat)+"&body="+encodeURIComponent(report);
-      done.innerHTML='<div class="alert a-ok mt2">Your report is ready — send it with your email app, or copy it instead.</div><div class="frow mt2"><a class="abtn btn btn-p" href="'+href+'">Send via email</a><button class="btn btn-g" id="ccopy" type="button">Copy report</button></div>';
+      done.innerHTML='<div class="alert a-ok mt2">Your message is ready — send it with your email app, or copy it instead.</div><div class="frow mt2"><a class="abtn btn btn-p" href="'+href+'">Send via email</a><button class="btn btn-g" id="ccopy" type="button">Copy message</button></div>';
     }else{
-      done.innerHTML='<div class="alert a-info mt2">Direct email support isn\'t connected yet — copy your report and send it to us wherever you found us.</div><div class="frow mt2"><button class="btn btn-g" id="ccopy" type="button">Copy report</button></div>';
+      done.innerHTML='<div class="alert a-info mt2">Direct email isn\'t connected yet — copy your message and send it to us wherever you found us.</div><div class="frow mt2"><button class="btn btn-g" id="ccopy" type="button">Copy message</button></div>';
     }
     $("#ccopy").onclick=()=>{
-      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(report).then(()=>toast("Report copied — paste it into an email or message to us.","ok"),()=>toast("Copy failed — select the text manually.","err"));}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(report).then(()=>toast("Message copied — paste it into an email or message to us.","ok"),()=>toast("Copy failed — select the text manually.","err"));}
       else{toast("Copy isn't available here — select the text manually.","err");}
     };
   };
 }
-S("/contact",{title:"Contact Us",render(){
+S("/contact",{title:"Request a Quote",render(){
   const logged=!!Auth.user;
   $("#app").innerHTML=
-  '<nav class="lnav"><div class="lnav-in"><a href="#/" class="brand" style="padding:0;text-decoration:none"><div class="logo">P</div><div><b>PitchPilot</b><small>APPLY SMARTER</small></div></a><div class="top-sp"></div>'+
-  (logged?'<a href="#/app" class="abtn btn btn-p btn-sm">Go to Dashboard</a>':'<a href="#/signin" class="abtn btn btn-g btn-sm">Sign In</a><a href="#/signup" class="abtn btn btn-p btn-sm">Get Started</a>')+'</div></nav>'+
-  '<div class="wrap" style="max-width:760px;padding-top:44px;padding-bottom:64px"><span class="kicker">Support</span><h1>Contact us</h1>'+
-  '<p class="lead mb2">Hit a problem in the app? Tell us what happened — we read every report.</p>'+
+  '<nav class="lnav"><div class="lnav-in"><a href="#/" class="brand" style="padding:0;text-decoration:none"><div class="logo">P</div><div><b>PitchPilot</b><small>AI BUSINESS SOLUTIONS</small></div></a><div class="top-sp"></div>'+
+  (logged?'<a href="#/app" class="abtn btn btn-p btn-sm">Go to Dashboard</a>':'<a href="#/signin" class="abtn btn btn-g btn-sm">Sign In</a><a href="#/contact" class="abtn btn btn-p btn-sm">Request a Quote</a>')+'</div></nav>'+
+  '<div class="wrap" style="max-width:760px;padding-top:44px;padding-bottom:64px"><span class="kicker">Contact</span><h1>Request a quote or get support</h1>'+
+  '<p class="lead mb2">Want an AI assistant built for your company, or hit a problem in the app? Tell us below. We read every message.</p>'+
   '<div class="card mb2"><h3 class="mb1">Quick fixes</h3><ul class="tick"><li>Refresh the page — most glitches clear on reload.</li><li>Use the latest Chrome, Edge, or Safari.</li><li>Can\'t log in? Try the "Forgot password" link on the sign-in page.</li><li>On a phone? Everything works, but the proposal editor is roomier on desktop.</li></ul></div>'+
   contactCardHTML(logged?Auth.user.name:"",logged?Auth.user.email:"")+
   '<p class="sm mut mt2"><a href="#/">← Back to home</a></p></div>';
